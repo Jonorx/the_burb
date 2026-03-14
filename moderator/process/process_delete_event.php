@@ -1,0 +1,15 @@
+<?php
+header('Content-Type: application/json');
+require_once "../classes/Moderator.php";
+$moderator = new Moderator;
+
+$id = $_POST['id'] ?? null;
+if(!$id){ echo json_encode(["status"=>"error","message"=>"Missing ID"]); exit; }
+
+$success = $moderator->deleteEvent($id);
+
+if($success){
+    echo json_encode(["status"=>"success"]);
+} else {
+    echo json_encode(["status"=>"error","message"=>"Failed to delete event"]);
+}
